@@ -5,7 +5,7 @@
 
 Agent Skills for Claude Code, built by a design engineer who actually ships with them.
 
-I never accepted that designers don't build. These are skills and agents I use myself, in Claude Code, Codex, and whatever agent surface I'm on that day.
+I never accepted that designers don't build. These are skills I use myself, in Claude Code, Codex, and whatever agent surface I'm on that day.
 
 I'm Cosme Faé, a design engineer and agent architect ([hellofae.com](https://hellofae.com)). Most of my work now is agentic experience design: systems that decide, explain, and act on their own, and still need to feel trustworthy to the people depending on them. This repo holds the toolkit: a Figma-to-code pipeline, git discipline, doc hygiene, a couple of finance and career skills. Nothing here is theoretical. Everything shipped because I hit the same friction twice and got tired of solving it by hand.
 
@@ -13,15 +13,44 @@ All content is in English. It's meant to be usable by anyone, not tied to any si
 
 ## Install
 
-Whole marketplace, inside Claude Code:
+Inside Claude Code, add the marketplace once:
 ```
 /plugin marketplace add cosmefae/claude-skills
 ```
 
-One skill or agent at a time, with the [Vercel Labs `skills` CLI](https://github.com/vercel-labs/skills) (works in Claude Code, Codex, Cursor, and anywhere else the Agent Skills spec is supported):
+Then install the skills you want:
+```
+/plugin install screen-contract@claude-skills
+/plugin install write-handoff@claude-skills
+/plugin install commit-guided@claude-skills
+/plugin install sync-references@claude-skills
+/plugin install figma-shadcn-hygiene@claude-skills
+/plugin install figma-shadcn-visual-match@claude-skills
+/plugin install career-boost@claude-skills
+/plugin install crisis-investing@claude-skills
+/plugin install standardize-md-skills@claude-skills
+/plugin install ai-daily-brief@claude-skills
+/plugin install security-auditor@claude-skills
+```
+
+On Claude Code 2.1.275 or later, one step also works:
+```
+/plugin install screen-contract --marketplace cosmefae/claude-skills
+/plugin install write-handoff --marketplace cosmefae/claude-skills
+/plugin install commit-guided --marketplace cosmefae/claude-skills
+/plugin install sync-references --marketplace cosmefae/claude-skills
+/plugin install figma-shadcn-hygiene --marketplace cosmefae/claude-skills
+/plugin install figma-shadcn-visual-match --marketplace cosmefae/claude-skills
+/plugin install career-boost --marketplace cosmefae/claude-skills
+/plugin install crisis-investing --marketplace cosmefae/claude-skills
+/plugin install standardize-md-skills --marketplace cosmefae/claude-skills
+/plugin install ai-daily-brief --marketplace cosmefae/claude-skills
+/plugin install security-auditor --marketplace cosmefae/claude-skills
+```
+
+One skill at a time, with the [Vercel Labs `skills` CLI](https://github.com/vercel-labs/skills) (works in Claude Code, Codex, Cursor, and anywhere else the Agent Skills spec is supported):
 ```
 npx skills add cosmefae/claude-skills/skills/<skill-name>
-npx skills add cosmefae/claude-skills/agents/<agent-name>
 ```
 Example: `npx skills add cosmefae/claude-skills/skills/screen-contract`
 
@@ -48,8 +77,6 @@ Each skill link in the table below points straight to its folder, so you can gra
 | [`ai-daily-brief`](skills/ai-daily-brief) | Generates a daily brief of top AI-world news, deduped across a curated, user-editable source list. |
 | [`security-auditor`](skills/security-auditor) | Read-only security audit of a Claude Code environment: secrets, permissions, config hygiene. |
 
-`agents/` exists in the structure but has no published agents yet — skills are the current focus.
-
 ## Why this over writing your own
 
 | | From scratch | Generic prompt libraries | This repo |
@@ -62,14 +89,13 @@ Each skill link in the table below points straight to its folder, so you can gra
 ## Structure
 
 - `skills/`: one folder per skill, each with `SKILL.md`
-- `agents/`: one folder or file per agent definition
 - `.claude-plugin/marketplace.json`: plugin catalog
 - `llms.txt`: machine-readable index of this repo, for LLMs/agents
 - `LICENSE`: MIT
 
 ## Provenance
 
-Every `SKILL.md`/agent `.md` in this repo carries a `Provenance:` line in its frontmatter. The value is always quoted, since it contains its own colon:
+Every `SKILL.md` in this repo carries a `Provenance:` line in its frontmatter. The value is always quoted, since it contains its own colon:
 - `Provenance: "original: [cosmefae](https://hellofae.com)"`: built from scratch for this repo
 - `Provenance: "adapted from a private workspace skill: [cosmefae](https://hellofae.com)"`: generalized from a personal workspace skill (the case for everything currently in the repo)
 - `Provenance: "adapted from [@handle](url), used with permission: <restriction>"`: reserved for skills sourced from a named third-party author under explicit permission/restriction
