@@ -1,10 +1,10 @@
 {
-  "name": "claude-skills",
+  "name": "design-skills",
   "owner": {
     "name": "cosmefae",
     "url": "https://hellofae.com"
   },
-  "description": "Agent Skills for Claude Code: Figma-to-code, git discipline, doc hygiene, security, career and finance.",
+  "description": "Design and dev agent skills: Figma-to-code, screen contracts, git and docs workflows, plus a few extras.",
   "plugins": [
     {
       "name": "screen-contract",
@@ -12,7 +12,7 @@
       "source": "./",
       "strict": false,
       "skills": [
-        "./skills/screen-contract"
+        "./design/screen-contract"
       ]
     },
     {
@@ -21,7 +21,7 @@
       "source": "./",
       "strict": false,
       "skills": [
-        "./skills/write-handoff"
+        "./dev/write-handoff"
       ]
     },
     {
@@ -30,7 +30,7 @@
       "source": "./",
       "strict": false,
       "skills": [
-        "./skills/commit-guided"
+        "./dev/commit-guided"
       ]
     },
     {
@@ -39,7 +39,7 @@
       "source": "./",
       "strict": false,
       "skills": [
-        "./skills/sync-references"
+        "./dev/sync-references"
       ]
     },
     {
@@ -48,7 +48,7 @@
       "source": "./",
       "strict": false,
       "skills": [
-        "./skills/figma-shadcn-hygiene"
+        "./design/figma-shadcn-hygiene"
       ]
     },
     {
@@ -57,7 +57,7 @@
       "source": "./",
       "strict": false,
       "skills": [
-        "./skills/figma-shadcn-visual-match"
+        "./design/figma-shadcn-visual-match"
       ]
     },
     {
@@ -66,7 +66,7 @@
       "source": "./",
       "strict": false,
       "skills": [
-        "./skills/career-boost"
+        "./extras/career-boost"
       ]
     },
     {
@@ -75,7 +75,7 @@
       "source": "./",
       "strict": false,
       "skills": [
-        "./skills/crisis-investing"
+        "./extras/crisis-investing"
       ]
     },
     {
@@ -84,7 +84,7 @@
       "source": "./",
       "strict": false,
       "skills": [
-        "./skills/standardize-md-skills"
+        "./dev/standardize-md-skills"
       ]
     },
     {
@@ -93,7 +93,7 @@
       "source": "./",
       "strict": false,
       "skills": [
-        "./skills/ai-daily-brief"
+        "./extras/ai-daily-brief"
       ]
     },
     {
@@ -102,7 +102,7 @@
       "source": "./",
       "strict": false,
       "skills": [
-        "./skills/security-auditor"
+        "./dev/security-auditor"
       ]
     }
   ]

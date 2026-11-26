@@ -23,7 +23,7 @@ Audits and synchronizes a project's documentation reference graph. Operates on M
 
 ## Configuration
 
-This skill defaults to scanning a project's `skills/` directory (auto-detected: tries `.claude/skills/`, then `.cursor/skills/`, then `skills/` at the project root, in that order; first one found wins). If your project uses a different convention, pass it explicitly: "sync references, skills are in `packages/*/skills/`".
+This skill defaults to scanning a project's `skills/` directory (auto-detected: tries `.claude/skills/`, `.cursor/skills/`, `.agents/skills/`, then `skills/` at the project root, in that order; first one found wins. If none exists, it picks up category folders such as `design/<skill>/SKILL.md`). If your project uses a different convention, pass it explicitly: "sync references, skills are in `packages/*/skills/`".
 
 ## Workflow
 

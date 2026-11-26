@@ -5,10 +5,10 @@ This repo holds skills I built because I hit the same friction twice in my own w
 ## Before opening a PR
 
 - The skill should solve a real, repeatable problem — not a hypothetical one.
-- Follow the existing `SKILL.md` structure (see any folder under `skills/` for the pattern).
+- Put the skill in `design/`, `dev/` or `extras/`, following the existing `SKILL.md` structure.
 - Tag provenance in the frontmatter (see the Provenance section in [README.md](README.md)). If you're adapting someone else's public work, credit them explicitly and confirm you have permission to redistribute it.
 - Keep content in English.
-- If the skill has an entry point registered elsewhere (e.g. `.claude-plugin/marketplace.json`), update it in the same PR.
+- Register it in `.claude-plugin/marketplace.json`, `README.md` and `llms.txt` in the same PR. A skill missing from the marketplace file is not found by `npx skills`.
 
 ## Smaller fixes
 

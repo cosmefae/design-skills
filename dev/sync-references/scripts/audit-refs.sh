@@ -133,9 +133,9 @@ fi
 # ── 5. Skills directory vs README / SKILLS.md / llms.txt ────────────────────
 echo ""; echo "${BLU}[5/6] Checking skills sync...${RST}"
 
-# Auto-detect skills directory convention: .claude/skills, then .cursor/skills, then skills/
+# First flat convention found wins; otherwise discover category folders
 SKILLS_DIR=""
-for candidate in "$ROOT/.claude/skills" "$ROOT/.cursor/skills" "$ROOT/skills"; do
+for candidate in "$ROOT/.claude/skills" "$ROOT/.cursor/skills" "$ROOT/.agents/skills" "$ROOT/skills"; do
   if [[ -d "$candidate" ]]; then
     SKILLS_DIR="$candidate"
     break
@@ -145,16 +145,22 @@ done
 README_F="$ROOT/README.md"
 SKILLS_MD="$ROOT/SKILLS.md"
 
-if [[ -z "$SKILLS_DIR" ]]; then
-  echo "  ${GRN}✓ No skills directory found: skipping${RST}"
-else
-  skill_paths=()
+skill_paths=()
+if [[ -n "$SKILLS_DIR" ]]; then
   while IFS= read -r -d '' d; do
     [[ -f "$d/SKILL.md" ]] && skill_paths+=("$d")
   done < <(find "$SKILLS_DIR" -mindepth 1 -maxdepth 1 -type d -print0 2>/dev/null)
+else
+  while IFS= read -r -d '' f; do
+    skill_paths+=("$(dirname "$f")")
+  done < <(find "$ROOT" -mindepth 3 -maxdepth 3 -name SKILL.md ! -path "$ROOT/.*" ! -path "*/node_modules/*" -print0 2>/dev/null)
+fi
 
+if [[ -z "$SKILLS_DIR" && ${#skill_paths[@]} -eq 0 ]]; then
+  echo "  ${GRN}✓ No skills directory found: skipping${RST}"
+else
   if [[ ${#skill_paths[@]} -eq 0 ]]; then
-    echo "  ${GRN}✓ No skills in $SKILLS_DIR: skipping${RST}"
+    echo "  ${GRN}✓ No skills in ${SKILLS_DIR:-$ROOT}: skipping${RST}"
   else
     if [[ ! -f "$README_F" ]]; then
       printf "  ${YEL}⚠ SKILL-SYNC-README${RST}  README.md not found: could not validate \\\`skill\\\` names in the table\n"
@@ -165,11 +171,9 @@ else
       ((skill_sync++)) || true
     fi
 
-    SKILLS_DIR_REL="${SKILLS_DIR#"$ROOT/"}"
-
     for sdir in "${skill_paths[@]}"; do
       id="$(basename "$sdir")"
-      rel_skill="${SKILLS_DIR_REL}/${id}/SKILL.md"
+      rel_skill="${sdir#"$ROOT/"}/SKILL.md"
 
       if [[ ! -f "$LLMS" ]] || ! grep -qF "$rel_skill" "$LLMS"; then
         printf "  ${YEL}⚠ SKILL-SYNC-LLMS${RST}    %s missing from llms.txt (add a link to %s)\n" "$id" "$rel_skill"

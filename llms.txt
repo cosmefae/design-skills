@@ -1,26 +1,33 @@
-# claude-skills
+# design-skills
 
-> Agent Skills for Claude Code, Codex, and any agent surface that supports the Agent Skills spec. Built and used by Cosme Faé, a design engineer and agent architect, from real workspace friction — not written as demos.
+> Agent Skills for design engineers, usable in Claude Code, Cursor, Codex and other agents that support the Agent Skills spec. Figma-to-code, git and docs workflows, and a few extras. Built and used by Cosme Faé.
 
 ## Docs
 
-- [README](https://github.com/cosmefae/claude-skills/blob/master/README.md): overview, install methods, skill catalog, provenance model
-- [LICENSE](https://github.com/cosmefae/claude-skills/blob/master/LICENSE): MIT
+- [README](https://github.com/cosmefae/design-skills/blob/master/README.md): overview, install, skill catalog, compatibility
+- [CHANGELOG](https://github.com/cosmefae/design-skills/blob/master/CHANGELOG.md): breaking changes
+- [LICENSE](https://github.com/cosmefae/design-skills/blob/master/LICENSE): MIT
 
-## Skills
+## Design
 
-- [screen-contract](https://github.com/cosmefae/claude-skills/blob/master/skills/screen-contract): turns a Figma frame, screenshot, or brief into a structural JSON contract before code generation
-- [write-handoff](https://github.com/cosmefae/claude-skills/blob/master/skills/write-handoff): writes a concise HANDOFF.md for the current task
-- [commit-guided](https://github.com/cosmefae/claude-skills/blob/master/skills/commit-guided): guided git workflow — validate, commit with Conventional Commits, open a PR
-- [sync-references](https://github.com/cosmefae/claude-skills/blob/master/skills/sync-references): audits and syncs documentation references across a project
-- [figma-shadcn-hygiene](https://github.com/cosmefae/claude-skills/blob/master/skills/figma-shadcn-hygiene): Figma-only structural hygiene pass — naming, taxonomy, auto layout, token gaps
-- [figma-shadcn-visual-match](https://github.com/cosmefae/claude-skills/blob/master/skills/figma-shadcn-visual-match): Figma → shadcn → code with a visual fidelity gate
-- [career-boost](https://github.com/cosmefae/claude-skills/blob/master/skills/career-boost): resume/LinkedIn diagnosis and rewrite for ATS and recruiters
-- [crisis-investing](https://github.com/cosmefae/claude-skills/blob/master/skills/crisis-investing): builds and scores investment strategies for global crisis scenarios
-- [standardize-md-skills](https://github.com/cosmefae/claude-skills/blob/master/skills/standardize-md-skills): audits and standardizes SKILL.md/project MD files against Anthropic conventions
-- [ai-daily-brief](https://github.com/cosmefae/claude-skills/blob/master/skills/ai-daily-brief): generates a daily brief of top AI-world news
-- [security-auditor](https://github.com/cosmefae/claude-skills/blob/master/skills/security-auditor): read-only security audit of a Claude Code environment
+- [screen-contract](https://github.com/cosmefae/design-skills/blob/master/design/screen-contract/SKILL.md): A structural JSON contract from a Figma frame, screenshot, or brief, confirmed by you before any code
+- [figma-shadcn-hygiene](https://github.com/cosmefae/design-skills/blob/master/design/figma-shadcn-hygiene/SKILL.md): A cleaned-up Figma frame and a Hygiene Report: renames, shadcn/ui mapping, token gaps
+- [figma-shadcn-visual-match](https://github.com/cosmefae/design-skills/blob/master/design/figma-shadcn-visual-match/SKILL.md): shadcn/ui code plus a Visual Match Report with Figma and local screenshots
+
+## Dev workflow
+
+- [commit-guided](https://github.com/cosmefae/design-skills/blob/master/dev/commit-guided/SKILL.md): A Conventional Commits commit and a pull request
+- [write-handoff](https://github.com/cosmefae/design-skills/blob/master/dev/write-handoff/SKILL.md): A HANDOFF.md with state, file references, verify commands, next steps
+- [sync-references](https://github.com/cosmefae/design-skills/blob/master/dev/sync-references/SKILL.md): An audit of broken links, orphan files and llms.txt drift, with updated indexes
+- [standardize-md-skills](https://github.com/cosmefae/design-skills/blob/master/dev/standardize-md-skills/SKILL.md): An audit and standardization of SKILL.md and project Markdown
+- [security-auditor](https://github.com/cosmefae/design-skills/blob/master/dev/security-auditor/SKILL.md): A read-only findings report on a Claude Code environment, ordered by severity
+
+## Extras
+
+- [career-boost](https://github.com/cosmefae/design-skills/blob/master/extras/career-boost/SKILL.md): A resume or LinkedIn diagnosis, rewrite, and job fit score
+- [crisis-investing](https://github.com/cosmefae/design-skills/blob/master/extras/crisis-investing/SKILL.md): Three scored strategies for a crisis scenario. Educational, not financial advice
+- [ai-daily-brief](https://github.com/cosmefae/design-skills/blob/master/extras/ai-daily-brief/SKILL.md): A themed brief of the day's AI news, deduplicated across sources
 
 ## Optional
 
-- [Marketplace catalog](https://github.com/cosmefae/claude-skills/blob/master/.claude-plugin/marketplace.json): machine-readable plugin index used by `/plugin marketplace add`
+- [Marketplace catalog](https://github.com/cosmefae/design-skills/blob/master/.claude-plugin/marketplace.json): machine-readable skill index

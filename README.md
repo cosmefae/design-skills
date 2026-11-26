@@ -1,81 +1,92 @@
-# claude-skills
+# design-skills
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Skills](https://img.shields.io/badge/skills-11-brightgreen.svg)
 
-Agent Skills for Claude Code, built by a design engineer who actually ships with them.
+**Agent Skills for design engineers. Each one ends in something concrete: a contract, a report, a file, or a commit.**
 
-I never accepted that designers don't build. These are skills I use myself, in Claude Code, Codex, and whatever agent surface I'm on that day.
+[Install](#install) · [Skills](#skills) · [Workflows](#workflows) · [Compatibility](#compatibility) · [FAQ](#faq)
 
-I'm Cosme Faé, a design engineer and agent architect ([hellofae.com](https://hellofae.com)). Most of my work now is agentic experience design: systems that decide, explain, and act on their own, and still need to feel trustworthy to the people depending on them. This repo holds the toolkit: a Figma-to-code pipeline, git discipline, doc hygiene, a couple of finance and career skills. Nothing here is theoretical. Everything shipped because I hit the same friction twice and got tired of solving it by hand.
+<!-- TODO: add demo GIF -->
+
+I never accepted that designers don't build. These are skills I use myself, in whatever coding agent I'm on that day.
+
+I'm Cosme Faé, a design engineer and agent architect ([hellofae.com](https://hellofae.com)). Most of my work now is agentic experience design: systems that decide, explain, and act on their own, and still need to feel trustworthy to the people depending on them. This repo holds the toolkit: Figma-to-code, git and doc discipline, and a few career, finance and news extras.
 
 All content is in English. It's meant to be usable by anyone, not tied to any single workspace or language.
 
 ## Install
 
-Inside Claude Code, add the marketplace once:
-```
-/plugin marketplace add cosmefae/claude-skills
+With the [`skills` CLI](https://github.com/vercel-labs/skills):
+
+```bash
+# Choose from all skills
+npx skills add cosmefae/design-skills
+
+# One skill
+npx skills add cosmefae/design-skills --skill screen-contract
+
+# List what is available
+npx skills add cosmefae/design-skills --list
 ```
 
-Then install the skills you want:
+Claude Code can also install them as plugins:
+
 ```
-/plugin install screen-contract@claude-skills
-/plugin install write-handoff@claude-skills
-/plugin install commit-guided@claude-skills
-/plugin install sync-references@claude-skills
-/plugin install figma-shadcn-hygiene@claude-skills
-/plugin install figma-shadcn-visual-match@claude-skills
-/plugin install career-boost@claude-skills
-/plugin install crisis-investing@claude-skills
-/plugin install standardize-md-skills@claude-skills
-/plugin install ai-daily-brief@claude-skills
-/plugin install security-auditor@claude-skills
+/plugin marketplace add cosmefae/design-skills
+/plugin install screen-contract@design-skills
 ```
 
-On Claude Code 2.1.275 or later, one step also works:
-```
-/plugin install screen-contract --marketplace cosmefae/claude-skills
-/plugin install write-handoff --marketplace cosmefae/claude-skills
-/plugin install commit-guided --marketplace cosmefae/claude-skills
-/plugin install sync-references --marketplace cosmefae/claude-skills
-/plugin install figma-shadcn-hygiene --marketplace cosmefae/claude-skills
-/plugin install figma-shadcn-visual-match --marketplace cosmefae/claude-skills
-/plugin install career-boost --marketplace cosmefae/claude-skills
-/plugin install crisis-investing --marketplace cosmefae/claude-skills
-/plugin install standardize-md-skills --marketplace cosmefae/claude-skills
-/plugin install ai-daily-brief --marketplace cosmefae/claude-skills
-/plugin install security-auditor --marketplace cosmefae/claude-skills
-```
-
-One skill at a time, with the [Vercel Labs `skills` CLI](https://github.com/vercel-labs/skills) (works in Claude Code, Codex, Cursor, and anywhere else the Agent Skills spec is supported):
-```
-npx skills add cosmefae/claude-skills/skills/<skill-name>
-```
-Example: `npx skills add cosmefae/claude-skills/skills/screen-contract`
-
-Or with GitHub CLI's native `gh skill` (v2.90.0+), which lets you pin a commit hash for reproducibility:
-```
-gh skill install cosmefae/claude-skills/skills/<skill-name>
-```
-
-Each skill link in the table below points straight to its folder, so you can grab the exact path for either command.
+Swap `screen-contract` for any skill name below.
 
 ## Skills
 
-| Skill | Description |
-|---|---|
-| [`screen-contract`](skills/screen-contract) | Turns a Figma frame, screenshot, or brief into a structural JSON contract before any code generation. Prevents visual drift and invented tokens/components. |
-| [`write-handoff`](skills/write-handoff) | Writes a concise HANDOFF.md for the current task: state, file refs, verify commands, next steps. |
-| [`commit-guided`](skills/commit-guided) | Guided git workflow. Validate, commit with Conventional Commits, open a PR. |
-| [`sync-references`](skills/sync-references) | Audits and syncs documentation references (README, llms.txt, AGENTS.md, SKILL.md, CHANGELOG.md). Broken links, orphan files, skill-index drift. |
-| [`figma-shadcn-hygiene`](skills/figma-shadcn-hygiene) | Figma-only structural hygiene pass: naming, taxonomy, auto layout, token gaps. Produces a Hygiene Report for handoff. |
-| [`figma-shadcn-visual-match`](skills/figma-shadcn-visual-match) | Figma → shadcn → code with a visual fidelity gate: implements, screenshots both sides, classifies diffs, iterates to approval. |
-| [`career-boost`](skills/career-boost) | Resume/LinkedIn diagnosis and rewrite for ATS and recruiters, with fit scoring against a target job. |
-| [`crisis-investing`](skills/crisis-investing) | Builds and scores investment strategies for global crisis scenarios (wars, pandemics, recessions, tail-risk events). |
-| [`standardize-md-skills`](skills/standardize-md-skills) | Audits and standardizes SKILL.md/project MD files against Anthropic conventions. Always scoped to an explicit target directory. |
-| [`ai-daily-brief`](skills/ai-daily-brief) | Generates a daily brief of top AI-world news, deduped across a curated, user-editable source list. |
-| [`security-auditor`](skills/security-auditor) | Read-only security audit of a Claude Code environment: secrets, permissions, config hygiene. |
+### Design
+
+| Skill | What it ships | Example prompt |
+|---|---|---|
+| [`screen-contract`](design/screen-contract) | A structural JSON contract from a Figma frame, screenshot, or brief, confirmed by you before any code | *"Generate the screen contract for this frame"* |
+| [`figma-shadcn-hygiene`](design/figma-shadcn-hygiene) | A cleaned-up Figma frame and a Hygiene Report: renames, shadcn/ui mapping, token gaps | *"Run figma-shadcn-hygiene on the selected frame"* |
+| [`figma-shadcn-visual-match`](design/figma-shadcn-visual-match) | shadcn/ui code plus a Visual Match Report with Figma and local screenshots | *"Implement this frame and check the visual match"* |
+
+### Dev workflow
+
+| Skill | What it ships | Example prompt |
+|---|---|---|
+| [`commit-guided`](dev/commit-guided) | A Conventional Commits commit and a pull request | *"Commit and open a PR"* |
+| [`write-handoff`](dev/write-handoff) | A `HANDOFF.md` with state, file references, verify commands, next steps | *"Write a handoff for this task"* |
+| [`sync-references`](dev/sync-references) | An audit of broken links, orphan files and `llms.txt` drift, with updated indexes | *"Sync references in this repo"* |
+| [`standardize-md-skills`](dev/standardize-md-skills) | An audit and standardization of `SKILL.md` and project Markdown | *"Audit the skills in /path/to/project"* |
+| [`security-auditor`](dev/security-auditor) | A read-only findings report on a Claude Code environment, ordered by severity | *"Run a security audit"* |
+
+### Extras
+
+| Skill | What it ships | Example prompt |
+|---|---|---|
+| [`career-boost`](extras/career-boost) | A resume or LinkedIn diagnosis, rewrite, and job fit score | *"Optimize my CV for this job description"* |
+| [`crisis-investing`](extras/crisis-investing) | Three scored strategies for a crisis scenario. Educational, not financial advice | *"Build strategies for a global recession scenario"* |
+| [`ai-daily-brief`](extras/ai-daily-brief) | A themed brief of the day's AI news, deduplicated across sources | *"Give me today's AI brief"* |
+
+## Workflows
+
+1. **Figma to code with a visual gate.** [`figma-shadcn-hygiene`](design/figma-shadcn-hygiene) then [`figma-shadcn-visual-match`](design/figma-shadcn-visual-match). The Hygiene Report is the input of the second step.
+2. **Contract before code.** [`screen-contract`](design/screen-contract), confirm the JSON, then ask your agent to implement it.
+3. **Close a task cleanly.** [`sync-references`](dev/sync-references), then [`write-handoff`](dev/write-handoff), then [`commit-guided`](dev/commit-guided).
+
+## Compatibility
+
+| Agent | Project skills folder | Install |
+|---|---|---|
+| Claude Code | `.claude/skills/` | `npx skills add cosmefae/design-skills -a claude-code` |
+| Cursor | `.agents/skills/` | `npx skills add cosmefae/design-skills -a cursor` |
+| Codex | `.agents/skills/` | `npx skills add cosmefae/design-skills -a codex` |
+
+Each skill is a `SKILL.md` folder following the [Agent Skills specification](https://agentskills.io). Requirements and limits:
+
+- The Figma skills need a Figma MCP server. The visual match step also needs a way to screenshot your local app, such as Playwright MCP.
+- `commit-guided` needs `git` and the GitHub CLI. The `sync-references` script needs `zsh`.
+- `security-auditor` audits Claude Code configuration only.
+- Some frontmatter, such as `allowed-tools`, may be ignored outside Claude Code.
 
 ## Why this over writing your own
 
@@ -86,12 +97,19 @@ Each skill link in the table below points straight to its folder, so you can gra
 | Git/PR discipline | Ad hoc | Not included | Included (`commit-guided`) |
 | Provenance transparency | N/A | Usually unclear | Every skill tags its origin in frontmatter |
 
+## FAQ
+
+**Do I need Claude?** No. The skills are Markdown instructions. See [Compatibility](#compatibility) for the exceptions.
+
+**Why are there non-design skills?** They come from the same working toolkit. They live in `dev/` and `extras/`.
+
+**I installed from `claude-skills`. What changed?** The repo was renamed and the folders moved. See [CHANGELOG.md](CHANGELOG.md).
+
 ## Structure
 
-- `skills/`: one folder per skill, each with `SKILL.md`
-- `.claude-plugin/marketplace.json`: plugin catalog
-- `llms.txt`: machine-readable index of this repo, for LLMs/agents
-- `LICENSE`: MIT
+- `design/`, `dev/`, `extras/`: one folder per skill, each with `SKILL.md`
+- `.claude-plugin/marketplace.json`: skill catalog, also used by the `skills` CLI to find category folders
+- `llms.txt`: machine-readable index of this repo
 
 ## Provenance
 
@@ -112,4 +130,4 @@ Found a rough edge, or built a skill that fits the same bar (real friction, actu
 
 If this saved you the trouble of writing one of these yourself, a star helps others find it.
 
-[![Star History Chart](https://api.star-history.com/svg?repos=cosmefae/claude-skills&type=Date)](https://star-history.com/#cosmefae/claude-skills&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=cosmefae/design-skills&type=Date)](https://star-history.com/#cosmefae/design-skills&Date)
